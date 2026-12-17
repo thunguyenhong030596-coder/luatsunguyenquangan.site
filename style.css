@@ -390,3 +390,11 @@ section{padding:clamp(56px,7vw,96px) 0}
 .art-body .art-cta a.btn-seal:hover{color:#fff;background:var(--seal-dark)}
 .art-body .art-cta a.btn-line{color:#fff;border-color:#fff}
 .art-body .art-cta a.btn-line:hover{background:#fff;color:var(--ink)}
+
+/* 17/12/2026: logo Quảng An & Cộng sự */
+.brand .mark{width:40px;height:40px;border-radius:0;box-shadow:none!important;object-fit:contain}
+.kicker .hero-logo{width:44px;height:44px;vertical-align:middle;margin-right:12px;display:inline-block}
+.addr-box{display:flex;align-items:center;gap:14px;margin:22px 0 6px}
+.addr-box img{width:56px;height:56px;flex:none}
+.addr-box b{display:block;font-family:var(--serif);font-size:18px}
+.addr-box span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
