@@ -683,3 +683,15 @@ section[id]{scroll-margin-top:68px}
 .portrait{background:#EFE6D4}
 .home .top{position:sticky}
 .home .hero-full.hero-cty{padding-top:clamp(26px,4.5vw,56px)}
+
+/* 23/12 — tách khung Bài viết mới khỏi phần dưới; ảnh mục Nhân sự cao bằng cột chữ */
+.hero-cty .hero-strip{border-bottom:1px solid var(--line);border-radius:16px;margin-bottom:48px;box-shadow:0 12px 32px rgba(27,35,48,.09);padding-bottom:22px}
+.hero-cty{border-bottom:1px solid var(--line)}
+@media (min-width:861px){
+  .about .wrap{align-items:stretch}
+  .about .wrap>div:first-child{display:flex}
+  .about .portrait{flex:1;display:flex;min-height:100%}
+  .about .portrait img{width:100%;height:100%;object-fit:cover}
+}
+.ns-nguoi .ns-lh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.ns-zalo{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--seal);color:#fff!important;text-decoration:none!important;font-size:14.5px}
