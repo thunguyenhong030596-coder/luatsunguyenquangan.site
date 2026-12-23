@@ -22,12 +22,11 @@
     if(nho[ben])return;
     var d=document.createElement('aside');d.className='bien-doc '+ben;d.setAttribute('aria-label','Biển hiệu Công ty Luật Quảng An và Cộng sự');
     d.innerHTML='<a href="https://zalo.me/0777801708" target="_blank" rel="noopener" title="Nhắn Zalo cho luật sư">'
-      +'<img src="img/logo-mark-nga.webp?v=1" alt="" width="320" height="320">'
-      +'<div><div class="bd-ten">CÔNG TY<br>LUẬT<b>QUẢNG AN<br>VÀ CỘNG SỰ</b></div><div class="bd-en">Quang An &amp; Associates<br>Law Company</div></div>'
-      +'<div class="bd-viec">Tư vấn pháp luật<br>Tranh tụng<br>Doanh nghiệp<br>Đất đai<br>Hôn nhân gia đình</div>'
-      +'<div class="bd-dc">51N/2 đường HT05,<br>phường Tân Thới Hiệp,<br>Thành phố Hồ Chí Minh</div>'
-      +'<div class="bd-dt">ĐT: 0817 017 649<br>0777 801 708</div>'
-      +'<span class="bd-zalo">Nhắn Zalo</span></a>'
+      +'<img src="img/logo-tron.webp?v=1" alt="" width="64" height="64">'
+      +'<span class="bd-vach"></span>'
+      +'<span class="bd-ten">CÔNG TY LUẬT <b>QUẢNG AN VÀ CỘNG SỰ</b></span>'
+      +'<span class="bd-vach"></span>'
+      +'<span class="bd-zalo">Zalo</span><span class="bd-nhan">Nhắn<br>luật sư</span></a>'
       +'<button type="button" aria-label="Tắt biển hiệu" title="Tắt">\u00d7</button>';
     d.querySelector('button').addEventListener('click',function(){d.remove();document.body.classList.remove('bien-'+ben);nho[ben]=1;try{sessionStorage.setItem('bienDoc',JSON.stringify(nho))}catch(e){}});
     document.body.appendChild(d);document.body.classList.add('bien-'+ben);
