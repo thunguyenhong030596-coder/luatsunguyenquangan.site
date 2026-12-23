@@ -34,3 +34,21 @@
     document.body.appendChild(d);document.body.classList.add('bien-'+ben);
   });
 })();
+// 23/12/2026: dải "Bài viết mới" ở trang chủ đổi từng đợt 3 bài, rê chuột vào thì dừng
+(function(){
+  var x=document.querySelector('.strip-xoay');if(!x)return;
+  var tr=[].slice.call(x.children),n=tr.length,i=0,dung=false,cham=document.querySelector('.strip-cham'),nut=[];
+  if(n<2)return;
+  function toi(k){
+    if(k===i)return;
+    var cu=tr[i];cu.classList.remove('dang');cu.classList.add('ra');
+    setTimeout(function(){cu.classList.remove('ra')},700);
+    i=k;tr[i].classList.add('dang');
+    nut.forEach(function(b,j){b.classList.toggle('dang',j===i)});
+  }
+  if(cham){tr.forEach(function(_,j){var b=document.createElement('i');if(!j)b.className='dang';b.addEventListener('click',function(){toi(j)});cham.appendChild(b);nut.push(b)})}
+  var hop=x.closest('.hero-strip')||x;
+  hop.addEventListener('mouseenter',function(){dung=true});
+  hop.addEventListener('mouseleave',function(){dung=false});
+  setInterval(function(){if(!dung&&!document.hidden)toi((i+1)%n)},5000);
+})();

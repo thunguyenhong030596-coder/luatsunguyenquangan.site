@@ -527,3 +527,14 @@ section[id]{scroll-margin-top:68px}
 .bien-doc .bd-nhan{white-space:nowrap;font-size:10.5px;letter-spacing:.07em}
 .bien-doc .bd-ray i{white-space:nowrap;font-size:16.5px;padding-left:2px;padding-right:2px}
 .bien-doc .bd-zalo{margin-top:20px}
+
+/* 23/12/2026: dải "Bài viết mới" đổi từng đợt 3 bài */
+.strip-xoay{display:grid;overflow:hidden}
+.strip-xoay>.strip-grid{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease,visibility 0s .55s}
+.strip-xoay>.strip-grid.dang{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease .15s,transform .55s ease .15s,visibility 0s}
+.strip-xoay>.strip-grid.ra{transform:translateY(-26px)}
+.strip-head{align-items:center}
+.strip-cham{display:flex;gap:7px;margin-left:16px;margin-right:auto}
+.strip-cham i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);cursor:pointer;transition:background .3s}
+.strip-cham i.dang{background:#D8B46A}
+@media (prefers-reduced-motion:reduce){.strip-xoay>.strip-grid{transition:none;transform:none}}
