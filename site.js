@@ -21,12 +21,14 @@
   ['trai','phai'].forEach(function(ben){
     if(nho[ben])return;
     var d=document.createElement('aside');d.className='bien-doc '+ben;d.setAttribute('aria-label','Biển hiệu Công ty Luật Quảng An và Cộng sự');
+    var viec=['Tranh chấp<br>đất đai','Ly hôn<br>Chia tài sản<br>Giành nuôi con','Đòi nợ<br>Hợp đồng<br>Đặt cọc','Ngân hàng<br>khởi kiện<br>đòi nợ','Bào chữa<br>hình sự','Nợ lương<br>Sa thải<br>BHXH','Thừa kế<br>Di chúc','Doanh nghiệp<br>Góp vốn<br>Thuế','Khiếu nại<br>Thu hồi đất<br>Bồi thường'];
+    var ds='<i>'+viec.join('</i><i>')+'</i>';
     d.innerHTML='<a href="https://zalo.me/0777801708" target="_blank" rel="noopener" title="Nhắn Zalo cho luật sư">'
-      +'<img src="img/logo-tron.webp?v=1" alt="" width="64" height="64">'
-      +'<span class="bd-vach"></span>'
-      +'<span class="bd-ten">CÔNG TY LUẬT <b>QUẢNG AN VÀ CỘNG SỰ</b></span>'
-      +'<span class="bd-vach"></span>'
-      +'<span class="bd-zalo">Zalo</span><span class="bd-nhan">Nhắn<br>luật sư</span></a>'
+      +'<img src="img/logo-tron.webp?v=1" alt="" width="70" height="70">'
+      +'<span class="bd-ten">CÔNG TY LUẬT<b>QUẢNG AN &amp; CỘNG SỰ</b></span>'
+      +'<span class="bd-nhan">Luật sư giải quyết</span>'
+      +'<span class="bd-chay"><span class="bd-ray">'+ds+ds+'</span></span>'
+      +'<span class="bd-zalo">Zalo</span><span class="bd-so">Nhắn luật sư<br>0777 801 708</span></a>'
       +'<button type="button" aria-label="Tắt biển hiệu" title="Tắt">\u00d7</button>';
     d.querySelector('button').addEventListener('click',function(){d.remove();document.body.classList.remove('bien-'+ben);nho[ben]=1;try{sessionStorage.setItem('bienDoc',JSON.stringify(nho))}catch(e){}});
     document.body.appendChild(d);document.body.classList.add('bien-'+ben);

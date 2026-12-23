@@ -493,25 +493,37 @@ section[id]{scroll-margin-top:68px}
 .addr-box img{width:84px;height:84px}
 @media (max-width:860px){.brand .mark{width:50px;height:50px}.top .wrap{height:68px}.kicker .hero-logo{width:56px;height:56px}}
 
-/* 23/12/2026: dải biển hiệu mảnh hai bên trang — cùng tông với thanh đầu trang, trang thu vào giữa nên không che nội dung */
+/* 23/12/2026: dải biển hiệu hai bên trang — chữ lĩnh vực chạy liên tục, nút Zalo nhấp nháy; trang thu vào giữa nên không che nội dung */
 .bien-doc{position:fixed;top:0;bottom:0;z-index:70;width:var(--bien);display:none;background:#121821;color:#F5F0E6;text-align:center}
 .bien-doc.trai{left:0;box-shadow:inset -1px 0 0 rgba(217,186,120,.55)}
 .bien-doc.phai{right:0;box-shadow:inset 1px 0 0 rgba(217,186,120,.55)}
-.bien-doc a{display:flex;flex-direction:column;align-items:center;height:100%;padding:44px 0 22px;gap:clamp(14px,2.6vh,26px)}
-.bien-doc img{width:64px;height:64px;display:block;flex:none;transition:transform .25s}
-.bien-doc a:hover img{transform:scale(1.06)}
-.bien-doc .bd-vach{width:1px;flex:1 1 20px;min-height:12px;background:linear-gradient(180deg,rgba(217,186,120,0),rgba(217,186,120,.7),rgba(217,186,120,0))}
-.bien-doc .bd-ten{writing-mode:vertical-rl;white-space:nowrap;flex:none;font-family:var(--serif);font-weight:600;font-size:clamp(15px,2.35vh,21px);letter-spacing:.14em;line-height:1;color:#F5F0E6}
-.bien-doc.trai .bd-ten{transform:rotate(180deg)}
-.bien-doc .bd-ten b{font-weight:600;color:#D8B46A}
-.bien-doc .bd-zalo{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--seal);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:background .2s,transform .2s}
-.bien-doc a:hover .bd-zalo{background:var(--seal-dark);transform:translateY(-2px)}
-.bien-doc .bd-nhan{flex:none;font-size:11px;line-height:1.35;color:#B9C0CC;margin-top:-8px}
-.bien-doc button{position:absolute;top:10px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#B9C0CC;font:400 15px/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0}
+.bien-doc a{display:flex;flex-direction:column;align-items:center;height:100%;padding:40px 0 18px}
+.bien-doc img{width:70px;height:70px;display:block;flex:none}
+.bien-doc .bd-ten{flex:none;font-family:var(--serif);font-weight:600;font-size:12.5px;line-height:1.3;letter-spacing:.04em;margin-top:10px;color:#F5F0E6}
+.bien-doc .bd-ten b{display:block;font-weight:600;color:#D8B46A}
+.bien-doc .bd-nhan{flex:none;margin-top:14px;padding:6px 0;width:100%;background:var(--seal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.bien-doc .bd-chay{flex:1 1 0;min-height:0;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.bien-doc .bd-ray{display:block;animation:bdChay 34s linear infinite}
+.bien-doc.phai .bd-ray{animation-delay:-17s}
+.bien-doc a:hover .bd-ray{animation-play-state:paused}
+.bien-doc .bd-ray i{display:block;font-style:normal;font-family:var(--serif);font-weight:700;font-size:17.5px;line-height:1.22;letter-spacing:.01em;padding:15px 8px 0;color:#fff}
+.bien-doc .bd-ray i:nth-child(even){color:#F0CF7A}
+.bien-doc .bd-ray i::after{content:"";display:block;width:7px;height:7px;margin:15px auto 0;background:#D8B46A;transform:rotate(45deg);opacity:.85}
+@keyframes bdChay{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.bien-doc .bd-zalo{flex:none;margin-top:12px;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--seal);color:#fff;font-weight:700;font-size:15px;animation:bdChop 1.5s ease-out infinite}
+@keyframes bdChop{0%{box-shadow:0 0 0 0 rgba(240,207,122,.85);transform:scale(1)}50%{transform:scale(1.07)}100%{box-shadow:0 0 0 16px rgba(240,207,122,0);transform:scale(1)}}
+.bien-doc .bd-so{flex:none;margin-top:12px;font-weight:700;font-size:13px;line-height:1.3;color:#F0CF7A;animation:bdNhay 1.5s steps(1) infinite}
+@keyframes bdNhay{0%,60%{color:#F0CF7A}61%,100%{color:#fff}}
+.bien-doc button{position:absolute;top:9px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#B9C0CC;font:400 15px/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0}
 .bien-doc button:hover{background:#fff;color:#121821;border-color:#fff}
+@media (prefers-reduced-motion:reduce){.bien-doc .bd-ray,.bien-doc .bd-zalo,.bien-doc .bd-so{animation:none}}
 @media (min-width:1320px) and (min-height:600px){
-  :root{--bien:92px}
+  :root{--bien:134px}
   .bien-doc{display:block}
   body.bien-trai{padding-left:var(--bien)}
   body.bien-phai{padding-right:var(--bien)}
 }
+.bien-doc .bd-ten{white-space:nowrap;font-size:11.5px;letter-spacing:.03em}
+.bien-doc .bd-nhan{white-space:nowrap;font-size:10.5px;letter-spacing:.07em}
+.bien-doc .bd-ray i{white-space:nowrap;font-size:16.5px;padding-left:2px;padding-right:2px}
+.bien-doc .bd-zalo{margin-top:20px}
