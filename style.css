@@ -728,3 +728,18 @@ section[id]{scroll-margin-top:68px}
 .lang-ghi{color:var(--muted,#5b6472);margin:-12px 0 24px;max-width:70ch}
 #guides{padding-top:64px}
 .lang-bai .art-head h1{overflow-wrap:anywhere}
+
+/* 24/12/2026: trang biểu mẫu */
+.bm-nhom{margin:0 0 48px}
+.bm-nhom h2{font-size:26px;margin:0 0 8px}
+.bm-ghi{color:#5b6472;max-width:80ch;margin:0 0 20px}
+.bm-cuoi{margin:8px 0 72px}
+.bm-list{list-style:none;margin:0;padding:0;border-top:1px solid #e3ddd2}
+.bm-list li{display:flex;gap:16px 28px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #e3ddd2;flex-wrap:wrap}
+.bm-list li>div:first-child{flex:1 1 320px;min-width:0}
+.bm-list h3{font-size:19px;margin:2px 0 4px;overflow-wrap:anywhere}
+.bm-so{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#B3261E;font-weight:600}
+.bm-trang{font-size:14px;color:#5b6472}
+.bm-tai{display:flex;gap:10px;flex-wrap:wrap}
+.bm-tai .btn{padding:10px 18px;font-size:15px}
+.bm-link{white-space:nowrap}
