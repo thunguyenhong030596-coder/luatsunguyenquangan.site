@@ -52,3 +52,20 @@
   hop.addEventListener('mouseleave',function(){dung=false});
   setInterval(function(){if(!dung&&!document.hidden)toi((i+1)%n)},5000);
 })();
+// 23/12/2026: khung bài viết nổi bật cạnh phần giới thiệu luật sư — mỗi lần một bài, 6 giây đổi, rê chuột vào thì dừng
+(function(){
+  var k=document.querySelector('.hero-bai');if(!k)return;
+  var b=[].slice.call(k.querySelectorAll('.hb-bai')),n=b.length,i=0,dung=false,dem=k.querySelector('.hb-dem');
+  if(n<2)return;
+  function toi(j){
+    j=(j+n)%n;if(j===i)return;
+    var cu=b[i];cu.classList.remove('dang');cu.classList.add('ra');
+    setTimeout(function(){cu.classList.remove('ra')},750);
+    i=j;b[i].classList.add('dang');if(dem)dem.textContent=(i+1)+'/'+n;
+  }
+  k.querySelector('.hb-lui').addEventListener('click',function(){toi(i-1)});
+  k.querySelector('.hb-toi').addEventListener('click',function(){toi(i+1)});
+  k.addEventListener('mouseenter',function(){dung=true});
+  k.addEventListener('mouseleave',function(){dung=false});
+  setInterval(function(){if(!dung&&!document.hidden&&k.offsetParent)toi(i+1)},6000);
+})();

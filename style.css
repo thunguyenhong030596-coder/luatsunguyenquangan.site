@@ -538,3 +538,27 @@ section[id]{scroll-margin-top:68px}
 .strip-cham i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);cursor:pointer;transition:background .3s}
 .strip-cham i.dang{background:#D8B46A}
 @media (prefers-reduced-motion:reduce){.strip-xoay>.strip-grid{transition:none;transform:none}}
+
+/* 23/12/2026: khung bài viết nổi bật cạnh phần giới thiệu luật sư — mỗi lần một bài */
+.hero-bai{display:none}
+@media (min-width:1180px){
+  .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,440px);gap:clamp(32px,4vw,64px);align-items:center}
+  .hero-full h1{font-size:clamp(46px,6.2vw,92px)}
+  .hero-bai{display:block;background:rgba(18,24,33,.84);backdrop-filter:blur(12px);border:1px solid rgba(217,186,120,.45);border-radius:18px;padding:18px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .hb-dau{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;letter-spacing:.02em;color:#D8B46A;margin-bottom:14px}
+  .hb-nut{display:flex;align-items:center;gap:8px}
+  .hb-dem{font-style:normal;font-size:12.5px;color:#B9C0CC;min-width:30px;text-align:center}
+  .hb-nut button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:400 18px/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+  .hb-nut button:hover{background:#fff;color:#121821}
+  .hb-xoay{display:grid}
+  .hb-bai{grid-area:1/1;display:block;color:#fff;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
+  .hb-bai.dang{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .12s,transform .6s ease .12s,visibility 0s}
+  .hb-bai.ra{transform:translateX(-28px)}
+  .hb-bai img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:14px}
+  .hb-bai small{display:block;font-size:13px;font-weight:600;color:#D8B46A;margin-bottom:6px}
+  .hb-bai b{display:block;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.28}
+  .hb-bai span{display:block;font-size:15px;line-height:1.55;color:#D6DAE2;margin-top:10px}
+  .hb-bai u{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;margin-top:14px;padding-bottom:2px;border-bottom:1px solid var(--seal)}
+  .hb-bai:hover b{text-decoration:underline;text-underline-offset:4px}
+}
+@media (prefers-reduced-motion:reduce){.hb-bai{transition:none;transform:none}}
