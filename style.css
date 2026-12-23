@@ -474,3 +474,6 @@ section[id]{scroll-margin-top:68px}
   .art-body table{display:block;overflow-x:auto}
 }
 @media (min-width:600px) and (max-width:860px){.posts{grid-template-columns:1fr 1fr}}
+
+/* 23/12/2026: tiêu đề bài rộng hơn để không tách cụm từ */
+.art-head h1{max-width:27ch}
