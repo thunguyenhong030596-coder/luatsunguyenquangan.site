@@ -477,3 +477,10 @@ section[id]{scroll-margin-top:68px}
 
 /* 23/12/2026: tiêu đề bài rộng hơn để không tách cụm từ */
 .art-head h1{max-width:27ch}
+
+/* 23/12/2026: ảnh nhỏ cho dải "Bài viết mới" ở đầu trang chủ */
+.strip-grid a{display:flex;gap:14px;align-items:flex-start;padding:14px 0 4px}
+.strip-grid a img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:none;display:block}
+.strip-grid a span{display:block;min-width:0}
+@media (max-width:860px){.strip-grid a{padding:12px 0 10px}.strip-grid a img{width:92px;height:62px}}
+.strip-grid a b{font-size:16px;line-height:1.32}
