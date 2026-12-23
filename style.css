@@ -579,3 +579,18 @@ section[id]{scroll-margin-top:68px}
 .portrait .ph b{white-space:nowrap;font-size:clamp(14px,4.2vw,19px)}
 
 .hero-dau{width:fit-content;max-width:100%;text-align:center}
+
+/* 23/12/2026: chân trang đầy đủ thông tin công ty */
+.foot-day{padding-top:48px}
+.foot-day .wrap{display:grid;grid-template-columns:minmax(330px,1.2fr) 1.1fr 1fr;gap:28px 48px;align-items:start}
+.foot-day p{margin:0 0 7px;line-height:1.6;color:#B6BDCA}
+.foot-day a{color:#E6E9EF;text-decoration:underline;text-decoration-color:rgba(216,180,106,.5);text-underline-offset:3px}
+.foot-day .ft-ten{font-family:var(--serif,Georgia,serif);font-size:clamp(13px,4.2vw,18px);white-space:nowrap;color:#fff;margin-top:12px}
+.foot-day .kn{white-space:nowrap}
+.foot-day p{max-width:none}
+.foot-day .ft-dau{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D8B46A;margin-bottom:12px}
+.foot-day img{width:72px;height:72px;border-radius:50%;display:block}
+.foot-day nav{margin-top:14px;gap:6px 18px}
+.foot-day nav a{text-decoration:none}
+.foot-day .ft-cuoi{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:6px;font-size:13.5px;color:#8D96A6}
+@media (max-width:1000px){.foot-day .wrap{grid-template-columns:1fr;gap:26px}}
