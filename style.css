@@ -484,3 +484,21 @@ section[id]{scroll-margin-top:68px}
 .strip-grid a span{display:block;min-width:0}
 @media (max-width:860px){.strip-grid a{padding:12px 0 10px}.strip-grid a img{width:92px;height:62px}}
 .strip-grid a b{font-size:16px;line-height:1.32}
+
+/* 23/12/2026: logo biển tròn, to hơn */
+.brand{gap:12px}
+.brand .mark{width:60px;height:60px;border-radius:50%}
+.top .wrap{height:78px}
+.kicker .hero-logo{width:72px;height:72px;margin-right:14px}
+.addr-box img{width:84px;height:84px}
+@media (max-width:860px){.brand .mark{width:50px;height:50px}.top .wrap{height:68px}.kicker .hero-logo{width:56px;height:56px}}
+
+/* 23/12/2026: biển hiệu dọc hai bên trang, bấm vào mở Zalo, có nút tắt */
+.bien-doc{position:fixed;top:calc(50% + 39px);transform:translateY(-50%);z-index:40;width:min(176px,calc((100vw - var(--max))/2 - 26px));display:none}
+.bien-doc.trai{left:14px}.bien-doc.phai{right:14px}
+.bien-doc a{display:block;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(217,186,120,.55);transition:transform .2s}
+.bien-doc a:hover{transform:translateY(-3px)}
+.bien-doc img{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);object-fit:cover;object-position:top}
+.bien-doc button{position:absolute;top:-11px;right:-11px;width:28px;height:28px;border-radius:50%;border:1px solid #D9BA78;background:#fff;color:#6B0F1A;font:700 16px/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.bien-doc button:hover{background:#6B0F1A;color:#fff}
+@media (min-width:1400px){.bien-doc{display:block}}

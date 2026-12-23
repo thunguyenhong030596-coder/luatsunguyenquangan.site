@@ -14,3 +14,15 @@
     new IntersectionObserver(function(x){bar.classList.toggle('an',x[0].isIntersecting)}).observe(cta);
   }
 })();
+
+// 23/12/2026: biển hiệu dọc hai bên trang — bấm mở Zalo, nút X để tắt (nhớ trong phiên xem)
+(function(){
+  var nho={};try{nho=JSON.parse(sessionStorage.getItem('bienDoc')||'{}')}catch(e){}
+  ['trai','phai'].forEach(function(ben){
+    if(nho[ben])return;
+    var d=document.createElement('aside');d.className='bien-doc '+ben;d.setAttribute('aria-label','Biển hiệu Công ty Luật Quảng An và Cộng sự');
+    d.innerHTML='<a href="https://zalo.me/0777801708" target="_blank" rel="noopener" title="Nhắn Zalo cho luật sư"><img src="img/bien-doc.webp?v=1" alt="Công ty Luật Quảng An và Cộng sự — bấm để nhắn Zalo" width="360" height="900" loading="lazy"></a><button type="button" aria-label="Tắt biển hiệu" title="Tắt">\u00d7</button>';
+    d.querySelector('button').addEventListener('click',function(){d.remove();nho[ben]=1;try{sessionStorage.setItem('bienDoc',JSON.stringify(nho))}catch(e){}});
+    document.body.appendChild(d);
+  });
+})();
