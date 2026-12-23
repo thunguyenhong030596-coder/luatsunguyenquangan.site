@@ -723,3 +723,8 @@ section[id]{scroll-margin-top:68px}
 .lang-zh .ns-ten,.lang-zh .ns-lh,.lang-zh .chan b{overflow-wrap:anywhere}
 .lang-zh .ns-lh{flex-wrap:wrap}
 .lang-zh .ns,.lang-zh .ns-nguoi{min-width:0;max-width:100%}.lang-zh .ns-nguoi *{white-space:normal}
+
+/* 24/12/2026: bài dịch EN/中文 */
+.lang-ghi{color:var(--muted,#5b6472);margin:-12px 0 24px;max-width:70ch}
+#guides{padding-top:64px}
+.lang-bai .art-head h1{overflow-wrap:anywhere}
