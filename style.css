@@ -566,7 +566,7 @@ section[id]{scroll-margin-top:68px}
 /* 23/12/2026: phần đầu trang chủ dùng logo và tên công ty, nền trơn */
 .hero-cty{background:radial-gradient(1100px 620px at 12% 18%,rgba(160,34,34,.30),transparent 62%),radial-gradient(900px 600px at 92% 88%,rgba(216,180,106,.12),transparent 60%),linear-gradient(160deg,#141B26 0%,#0E131B 70%)}
 .hero-cty::before{display:none}
-.hero-logo-lon{display:block;width:clamp(170px,44vw,250px);height:auto;border-radius:50%;box-shadow:0 0 0 1px rgba(216,180,106,.55),0 18px 44px rgba(0,0,0,.45);margin-bottom:clamp(18px,2.4vw,28px)}
+.hero-logo-lon{display:block;width:clamp(200px,58vw,320px);margin-left:auto;margin-right:auto;height:auto;border-radius:50%;box-shadow:0 0 0 1px rgba(216,180,106,.55),0 18px 44px rgba(0,0,0,.45);margin-bottom:clamp(18px,2.4vw,28px)}
 .hero-chu{container-type:inline-size;min-width:0}
 .hero-full h1.ten-cty{white-space:nowrap;font-size:clamp(17px,5.55vw,40px);font-size:clamp(16px,6.3cqi,48px);line-height:1.2;letter-spacing:-.005em}
 .ten-phu{white-space:nowrap;font-family:var(--sans);font-size:clamp(15px,1.6vw,21px);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#D8B46A;margin:10px 0 22px}
@@ -577,3 +577,5 @@ section[id]{scroll-margin-top:68px}
 .ns-nguoi p+p{margin-top:8px}
 .ns-nguoi a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .portrait .ph b{white-space:nowrap;font-size:clamp(14px,4.2vw,19px)}
+
+.hero-dau{width:fit-content;max-width:100%;text-align:center}
