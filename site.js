@@ -69,3 +69,15 @@
   k.addEventListener('mouseleave',function(){dung=false});
   setInterval(function(){if(!dung&&!document.hidden&&k.offsetParent)toi(i+1)},6000);
 })();
+
+// 23/12/2026: bảng chữ chạy ngang một dòng dưới thanh đầu trang (điện thoại, màn hình hẹp) — bấm mở Zalo, nút X để tắt
+(function(){
+  try{if(sessionStorage.getItem('bienNgang'))return}catch(e){}
+  var top=document.getElementById('top');if(!top)return;
+  var viec=['Tranh chấp đất đai','Ly hôn, chia tài sản, giành nuôi con','Đòi nợ, hợp đồng, đặt cọc','Ngân hàng khởi kiện đòi nợ','Bào chữa hình sự','Nợ lương, sa thải, BHXH','Thừa kế, di chúc','Doanh nghiệp, góp vốn, thuế','Khiếu nại, thu hồi đất, bồi thường','Nhắn Zalo 0777 801 708'];
+  var ds='<i>'+viec.join('</i><i>')+'</i>';
+  var d=document.createElement('div');d.className='bien-ngang';d.setAttribute('role','complementary');d.setAttribute('aria-label','Các việc luật sư nhận giải quyết');
+  d.innerHTML='<a href="https://zalo.me/0777801708" target="_blank" rel="noopener" title="Nhắn Zalo cho luật sư"><span class="bn-nhan">Luật sư giải quyết</span><span class="bn-chay"><span class="bn-ray">'+ds+ds+'</span></span></a><button type="button" aria-label="Tắt bảng chữ" title="Tắt">\u00d7</button>';
+  d.querySelector('button').addEventListener('click',function(){d.remove();try{sessionStorage.setItem('bienNgang','1')}catch(e){}});
+  top.parentNode.insertBefore(d,top.nextSibling);
+})();
