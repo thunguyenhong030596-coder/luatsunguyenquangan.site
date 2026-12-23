@@ -695,3 +695,31 @@ section[id]{scroll-margin-top:68px}
 }
 .ns-nguoi .ns-lh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .ns-zalo{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--seal);color:#fff!important;text-decoration:none!important;font-size:14.5px}
+
+/* 24/12/2026: nút chuyển ngôn ngữ VI · EN · 中文 và trang tiếng Anh, tiếng Trung */
+.lang{display:flex;align-items:center;flex:none;font-size:12.5px;font-weight:600;letter-spacing:.03em;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff}
+.lang a{padding:6px 9px;border-radius:999px;color:var(--muted);line-height:1}
+.lang a:hover{color:var(--seal)}
+.lang a[aria-current]{background:var(--ink);color:#fff}
+@media (max-width:1000px){.top .wrap .lang{margin-left:auto}}
+@media (max-width:420px){.lang a{padding:6px 7px;font-size:12px}}
+.hero-solo .hero-inner{display:block}
+.hero-solo .hero-chu{max-width:860px}
+.hero-ghi{margin-top:18px;font-size:14.5px;color:var(--muted);max-width:640px}
+.lang-bai{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px}
+.lang-zh{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",var(--sans)}
+.lang-zh h1,.lang-zh h2,.lang-zh h3,.lang-zh .brand{font-family:"Songti SC","Noto Serif SC","SimSun","PingFang SC","Microsoft YaHei",serif}
+.lang-zh .lede,.lang-zh p{line-height:1.85}
+@media (max-width:1240px) and (min-width:1001px){.top .wrap{gap:12px}.nav{gap:16px;font-size:14px}.top-cta{font-size:14px;padding:9px 13px}.brand small{display:none}}
+@media (max-width:1100px) and (min-width:1001px){.nav{gap:13px;font-size:13.5px}.brand{font-size:17px}}
+@media (max-width:560px){.top .wrap{gap:8px}.top .brand{font-size:16px;gap:8px;min-width:0}.top .brand .mark{width:40px;height:40px}.top .brand small{display:none}.lang a[aria-current]{display:none}.menu-btn{padding:8px 9px}}
+@media (max-width:380px){.top .brand{font-size:15px}.lang a{padding:6px 6px}}
+.hero-solo .ten-phu{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
+@media (max-width:700px){.hero-solo .ten-phu{letter-spacing:.08em;font-size:12.5px}}
+.brand .b-dai{font-style:normal}
+.menu-btn{white-space:nowrap}
+@media (max-width:560px){.brand .b-dai{display:none}}
+.lang-zh .about .wrap>div,.lang-en .about .wrap>div{min-width:0}
+.lang-zh .ns-ten,.lang-zh .ns-lh,.lang-zh .chan b{overflow-wrap:anywhere}
+.lang-zh .ns-lh{flex-wrap:wrap}
+.lang-zh .ns,.lang-zh .ns-nguoi{min-width:0;max-width:100%}.lang-zh .ns-nguoi *{white-space:normal}
