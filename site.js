@@ -92,3 +92,70 @@ zh:{dong:'关闭',aria:'广安律师事务所',link:'https://zalo.me/0777801708'
   d.querySelector('button').addEventListener('click',function(){d.remove();try{sessionStorage.setItem('bienNgang','1')}catch(e){}});
   top.parentNode.insertBefore(d,top.nextSibling);
 })();
+
+// 24/12/2026: hiệu ứng theo mùa. Tuyết rơi đến hết 31/12/2026; hoa mai hai bên từ 01/01/2027 đến hết 28/02/2027. Có nút bật/tắt nhạc nền.
+(function(){
+  var now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate(),mua=null;
+  try{var q=/[?&]mua=(tuyet|mai)/.exec(location.search);if(q)mua=q[1]}catch(e){}
+  if(!mua){if(y===2026&&m===12)mua='tuyet';else if(y===2027&&(m===1||m===2))mua='mai'}
+  if(!mua)return;
+  var giam=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st=document.createElement('style');
+  st.textContent='.mua-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}'
+    +'.mua-mai{position:fixed;top:0;width:min(22vw,230px);pointer-events:none;z-index:64;opacity:.95}.mua-mai.phai{transform:scaleX(-1)}'
+    +'@media (max-width:700px){.mua-mai{width:34vw;opacity:.8}}'
+    +'.mua-nhac{position:fixed;z-index:75;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:#fff;color:#7A161C;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center}'
+    +'.mua-nhac.tat{color:#8a8f98}.mua-nhac.tat::after{content:"";position:absolute;width:26px;height:2px;background:#8a8f98;transform:rotate(-45deg)}'
+    +'@media (max-width:1000px){.mua-nhac{bottom:84px;width:40px;height:40px}}';
+  document.head.appendChild(st);
+  function le(){var cs=getComputedStyle(document.body);return [parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0]}
+  // nhạc nền
+  var a=new Audio(mua==='tuyet'?'nhac-noel.mp3':'nhac-xuan.mp3');a.loop=true;a.volume=.22;a.preload='none';
+  var tatSan=false;try{tatSan=localStorage.getItem('nhacMua')==='tat'}catch(e){}
+  var nut=document.createElement('button');nut.type='button';nut.className='mua-nhac tat';nut.textContent='\u266A';
+  var nhan={vi:['Bật nhạc','Tắt nhạc'],en:['Play music','Stop music'],zh:['播放音乐','关闭音乐']}[(document.documentElement.lang||'vi').toLowerCase().indexOf('zh')===0?'zh':(document.documentElement.lang||'vi').toLowerCase().indexOf('en')===0?'en':'vi'];
+  function ve(){var dang=!a.paused;nut.classList.toggle('tat',!dang);nut.title=nhan[dang?1:0];nut.setAttribute('aria-label',nhan[dang?1:0]);nut.setAttribute('aria-pressed',dang)}
+  function phat(){var p=a.play();if(p&&p.then)p.then(ve,ve);else ve()}
+  nut.addEventListener('click',function(e){e.stopPropagation();if(a.paused){phat();try{localStorage.setItem('nhacMua','bat')}catch(e){}}else{a.pause();ve();try{localStorage.setItem('nhacMua','tat')}catch(e){}}});
+  a.addEventListener('pause',ve);a.addEventListener('play',ve);
+  document.body.appendChild(nut);ve();
+  // trình duyệt chỉ cho phát tiếng sau khi người xem chạm vào trang: phát ở lần chạm đầu tiên, trừ khi người xem đã tắt
+  if(!tatSan){var lan=function(){document.removeEventListener('pointerdown',lan,true);document.removeEventListener('keydown',lan,true);if(a.paused)phat()};document.addEventListener('pointerdown',lan,true);document.addEventListener('keydown',lan,true)}
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&!a.paused){a.pause();a._tamDung=1}else if(!document.hidden&&a._tamDung){a._tamDung=0;phat()}});
+  // hoa mai hai bên
+  var canh=[];
+  if(mua==='mai'){
+    var hoa=function(x,y,r,g){var s='<g transform="translate('+x+' '+y+') rotate('+g+')">';for(var i=0;i<5;i++)s+='<ellipse cx="0" cy="'+(-r*.62)+'" rx="'+r*.46+'" ry="'+r*.6+'" fill="#F7C531" stroke="#D9981A" stroke-width=".6" transform="rotate('+i*72+')"/>';return s+'<circle r="'+r*.26+'" fill="#C8791A"/><circle r="'+r*.1+'" fill="#7A3E0C"/></g>'};
+    var nu=function(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#E9B424" stroke="#B9801A" stroke-width=".6"/><circle cx="'+(x-r*.2)+'" cy="'+(y+r*.9)+'" r="'+r*.45+'" fill="#6E8B3D"/>'};
+    var svg='<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      +'<g fill="none" stroke="#5B3A22" stroke-linecap="round"><path d="M-6 8 C50 40 78 84 96 150 S150 262 214 300" stroke-width="7"/><path d="M52 44 C96 40 132 56 168 44" stroke-width="4"/><path d="M90 128 C128 120 160 136 196 124 S244 132 268 112" stroke-width="3.5"/><path d="M118 208 C96 232 76 248 44 262" stroke-width="3"/><path d="M158 258 C190 248 214 232 246 236" stroke-width="2.6"/><path d="M34 28 C28 62 30 88 14 118" stroke-width="3"/></g>'
+      +hoa(168,44,17,10)+hoa(120,50,13,40)+hoa(196,124,18,25)+hoa(268,112,13,60)+hoa(150,130,12,5)+hoa(96,150,15,70)+hoa(44,262,16,15)+hoa(84,242,12,50)+hoa(246,236,15,35)+hoa(214,300,17,0)+hoa(14,118,14,20)+hoa(30,72,11,80)+hoa(132,190,12,30)
+      +nu(228,120,5)+nu(104,226,4.5)+nu(190,252,4.5)+nu(70,50,4.5)+nu(182,280,4)+nu(24,96,4)+'</svg>';
+    ['trai','phai'].forEach(function(b){var e=document.createElement('div');e.className='mua-mai '+b;e.innerHTML=svg;document.body.appendChild(e);canh.push(e)});
+    var dat=function(){var l=le(),top=document.getElementById('top'),h=top?top.offsetHeight:0;canh[0].style.left=l[0]+'px';canh[1].style.right=l[1]+'px';canh.forEach(function(e){e.style.top=h+'px'})};
+    dat();addEventListener('resize',dat);setTimeout(dat,600);
+  }
+  if(giam)return;
+  // tuyết hoặc cánh mai rơi
+  var cv=document.createElement('canvas');cv.className='mua-cv';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  var c=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),hat=[];
+  function co(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)}
+  co();addEventListener('resize',co);
+  var n=mua==='tuyet'?Math.round(Math.min(90,Math.max(36,W/16))):Math.round(Math.min(26,Math.max(12,W/60)));
+  function moi(dau){return {x:Math.random()*W,y:dau?Math.random()*H:-12,r:mua==='tuyet'?1.4+Math.random()*3.2:4+Math.random()*4,v:mua==='tuyet'?.5+Math.random()*1.3:.5+Math.random()*.9,p:Math.random()*6.28,s:.4+Math.random()*.9,g:Math.random()*6.28}}
+  for(var i=0;i<n;i++)hat.push(moi(true));
+  var truoc=0;
+  function buoc(t){
+    requestAnimationFrame(buoc);
+    if(document.hidden)return;
+    var dt=Math.min(40,t-truoc||16)/16;truoc=t;
+    c.clearRect(0,0,W,H);
+    for(var i=0;i<hat.length;i++){var h=hat[i];h.p+=.012*h.s*dt;h.y+=h.v*dt;h.x+=Math.sin(h.p)*.6*h.s*dt;
+      if(h.y>H+14||h.x<-20||h.x>W+20){hat[i]=moi(false);continue}
+      if(mua==='tuyet'){c.beginPath();c.arc(h.x,h.y,h.r,0,6.283);c.fillStyle='rgba(255,255,255,.95)';c.shadowColor='rgba(60,90,140,.6)';c.shadowBlur=5;c.fill();c.shadowBlur=0;c.lineWidth=.8;c.strokeStyle='rgba(110,140,185,.6)';c.stroke()}
+      else{h.g+=.02*h.s*dt;c.save();c.translate(h.x,h.y);c.rotate(h.g);c.scale(1,.55+.45*Math.sin(h.p*2));c.beginPath();c.ellipse(0,0,h.r*.62,h.r,0,0,6.283);c.fillStyle='rgba(247,197,49,.92)';c.shadowColor='rgba(150,100,10,.4)';c.shadowBlur=3;c.fill();c.restore()}
+    }
+    c.shadowBlur=0;
+  }
+  requestAnimationFrame(buoc);
+})();
