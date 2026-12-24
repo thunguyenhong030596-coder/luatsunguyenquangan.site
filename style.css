@@ -743,3 +743,12 @@ section[id]{scroll-margin-top:68px}
 .bm-tai{display:flex;gap:10px;flex-wrap:wrap}
 .bm-tai .btn{padding:10px 18px;font-size:15px}
 .bm-link{white-space:nowrap}
+
+/* 24/12/2026: Telegram, WhatsApp; biển dọc bản EN/中文 */
+.chan .ic.t{background:#229ED9}
+.chan .ic.w{background:#25D366}
+.lang-en .bien-doc .bd-ray i,.lang-zh .bien-doc .bd-ray i{overflow-wrap:anywhere}
+/* 24/12/2026: nút ngôn ngữ có hình quả địa cầu và chữ để khách nhận ra */
+.lang::before{content:"";flex:none;width:16px;height:16px;margin:0 2px 0 7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6472' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18'/%3E%3C/svg%3E") left center/16px no-repeat}
+@media (min-width:1500px){.lang::before{content:"Ngôn ngữ · Language";width:auto;height:auto;padding-left:21px;margin-right:6px;font-weight:500;letter-spacing:0;color:var(--muted)}.lang-en .lang::before{content:"Language"}.lang-zh .lang::before{content:"语言 · Language"}}
+@media (max-width:380px){.lang::before{margin-left:5px;width:14px;background-size:14px}}
