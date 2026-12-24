@@ -790,3 +790,4 @@ section[id]{scroll-margin-top:68px}
 /* 24/12/2026: menu thêm mục doanh nghiệp — thu gọn để không tràn khung */
 @media (min-width:1001px){.nav{gap:13px;font-size:14px}.top-cta{font-size:0;padding-left:16px;padding-right:16px}.top-cta::after{content:"Zalo";font-size:14px}}
 @media (min-width:1001px) and (max-width:1240px){.nav{gap:10px;font-size:13px}.top-cta{display:none}}
+.lang-en .ten-phu,.lang-zh .ten-phu{white-space:normal;overflow-wrap:anywhere;line-height:1.6}

@@ -6,7 +6,7 @@ vi:{dong:'Đóng',aria:'Biển hiệu Công ty Luật Quảng An và Cộng sự
 en:{dong:'Close',aria:'Quang An & Associates Law Company',link:'https://wa.me/84777801708',tit:'Message the lawyer on WhatsApp',ten:'LAW COMPANY<b>QUANG AN<br>&amp; ASSOCIATES</b>',nhan:'We handle',kenh:'WhatsApp',so:'Message us<br>+84 777 801 708',tat:'Close',
  doc:['Land<br>disputes','Divorce<br>Property<br>Custody','Debt recovery<br>Contracts<br>Deposits','Bank loan<br>litigation','Criminal<br>defence','Unpaid wages<br>Dismissal<br>Work permits','Inheritance<br>Wills','Company setup<br>Investment<br>Tax','Complaints<br>Land recovery<br>Compensation'],
  ngang:['Land disputes','Divorce, property, custody','Debt recovery, contracts, deposits','Bank loan litigation','Criminal defence','Unpaid wages, dismissal, work permits','Inheritance, wills','Company setup, investment, tax','Complaints, land recovery, compensation','WhatsApp +84 777 801 708']},
-zh:{dong:'关闭',aria:'广安律师事务所',link:'https://zalo.me/0777801708',tit:'通过 Zalo 联系律师',ten:'广安律师事务所<b>QUANG AN<br>&amp; ASSOCIATES</b>',nhan:'律师办理',kenh:'Zalo',so:'联系律师<br>+84 777 801 708',tat:'关闭',
+zh:{dong:'关闭',aria:'Quang An & Associates',link:'https://zalo.me/0777801708',tit:'通过 Zalo 联系律师',ten:'律师事务所<b>QUANG AN<br>&amp; ASSOCIATES</b>',nhan:'律师办理',kenh:'Zalo',so:'联系律师<br>+84 777 801 708',tat:'关闭',
  doc:['土地纠纷','离婚<br>财产分割<br>子女抚养','追讨债务<br>合同<br>定金','银行贷款<br>诉讼','刑事辩护','欠薪<br>解雇<br>劳动许可证','继承<br>遗嘱','公司设立<br>投资<br>税务','行政申诉<br>征地<br>补偿'],
  ngang:['土地纠纷','离婚、财产分割、子女抚养','追讨债务、合同、定金','银行贷款诉讼','刑事辩护','欠薪、解雇、劳动许可证','继承、遗嘱','公司设立、投资、税务','行政申诉、征地、补偿','Zalo / WhatsApp +84 777 801 708']}}[l]})();
 // Menu điện thoại và thanh liên hệ dưới màn hình
