@@ -40,7 +40,8 @@ zh:{dong:'关闭',aria:'Quang An & Associates',link:'https://zalo.me/0777801708'
       +'<span class="bd-nhan">'+NN.nhan+'</span>'
       +'<span class="bd-chay"><span class="bd-ray">'+ds+ds+'</span></span>'
       +'<span class="bd-zalo">'+NN.kenh+'</span><span class="bd-so">'+NN.so+'</span></a>'
-      +'<button type="button" aria-label="'+NN.tat+'" title="'+NN.tat+'">\u00d7</button>';
+      +'<button type="button" aria-label="'+NN.tat+'" title="'+NN.tat+'">\u00d7</button>'
+      +'<span class="bd-kenh">'+(NN.kenh==='Zalo'?'<a href="https://wa.me/84777801708" target="_blank" rel="noopener">WhatsApp</a>':'<a href="https://zalo.me/0777801708" target="_blank" rel="noopener">Zalo</a>')+'<a href="https://t.me/+84777801708" target="_blank" rel="noopener">Telegram</a></span>';d.classList.add('co-kenh');
     d.querySelector('button').addEventListener('click',function(){d.remove();document.body.classList.remove('bien-'+ben);nho[ben]=1;try{sessionStorage.setItem('bienDoc',JSON.stringify(nho))}catch(e){}});
     document.body.appendChild(d);document.body.classList.add('bien-'+ben);
   });

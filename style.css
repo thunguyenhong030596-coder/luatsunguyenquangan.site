@@ -791,3 +791,21 @@ section[id]{scroll-margin-top:68px}
 @media (min-width:1001px){.nav{gap:13px;font-size:14px}.top-cta{font-size:0;padding-left:16px;padding-right:16px}.top-cta::after{content:"Zalo";font-size:14px}}
 @media (min-width:1001px) and (max-width:1240px){.nav{gap:10px;font-size:13px}.top-cta{display:none}}
 .lang-en .ten-phu,.lang-zh .ten-phu{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
+
+/* kenh */
+.btn-kenh{font-weight:600}
+.btn-wa{border-color:#25D366!important;color:#0f7a3d!important;background:#fff}
+.btn-tg{border-color:#2AABEE!important;color:#0c79b3!important;background:#fff}
+.btn-zl{border-color:#0068FF!important;color:#0050c8!important;background:#fff}
+.btn-wa:hover{background:#eafaf0}.btn-tg:hover{background:#e9f6fd}.btn-zl:hover{background:#e8f0ff}
+.cta-row{flex-wrap:wrap}
+.top-kenh{display:none;gap:5px;flex:none}
+.top-kenh a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff}
+.tk-wa{background:#1faa54}.tk-tg{background:#2496d4}
+@media (min-width:1241px){.top-kenh{display:flex}.top .top-cta{font-size:0;padding:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.top .top-cta::after{content:"Zalo";font-size:10px;font-weight:700}.nav{gap:8px;font-size:13.5px}.top-kenh{margin-left:-6px}}
+.bar{gap:6px}.bar .btn{padding:12px 4px;font-size:13px;min-width:0;white-space:nowrap}
+@media (max-width:380px){.bar .btn{font-size:12px;padding:12px 2px}}
+.bien-doc .bd-kenh{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700}
+.bien-doc .bd-kenh a{color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 9px;width:auto;height:auto;display:inline-block}
+.bien-doc.co-kenh>a:first-child{padding-bottom:62px}
+/* /kenh */
