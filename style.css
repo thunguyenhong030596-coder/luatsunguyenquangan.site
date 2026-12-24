@@ -792,6 +792,21 @@ section[id]{scroll-margin-top:68px}
 @media (min-width:1001px) and (max-width:1240px){.nav{gap:10px;font-size:13px}.top-cta{display:none}}
 .lang-en .ten-phu,.lang-zh .ten-phu{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
 
+/* 24/12/2026: biểu mẫu — danh mục dạng thẻ, mỗi mẫu một trang */
+.bm-muc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bm-muc a{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:600;background:#fff}
+.bm-nhom{scroll-margin-top:130px}
+.bm-luoi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bm-the{display:flex;flex-direction:column;gap:6px;height:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.bm-the b{font-family:var(--serif);font-size:19px;line-height:1.3;font-weight:600}
+.bm-mo{color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bm-the u{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;text-underline-offset:4px}
+.bm-the:hover{border-color:var(--seal)}
+.bm-nut{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.bm-cung{margin:0;padding-left:18px;font-size:15px}.bm-cung li{margin:0 0 8px}
+@media (max-width:900px){.bm-luoi{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.bm-luoi{grid-template-columns:1fr}}
+
 /* kenh */
 .btn-kenh{font-weight:600}
 .btn-wa{border-color:#25D366!important;color:#0f7a3d!important;background:#fff}
@@ -800,14 +815,29 @@ section[id]{scroll-margin-top:68px}
 .btn-wa:hover{background:#eafaf0}.btn-tg:hover{background:#e9f6fd}.btn-zl:hover{background:#e8f0ff}
 .cta-row{flex-wrap:wrap}
 .top-kenh{display:none;gap:5px;flex:none}
-.top-kenh a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff}
-.tk-wa{background:#1faa54}.tk-tg{background:#2496d4}
-@media (min-width:1241px){.top-kenh{display:flex}.top .top-cta{font-size:0;padding:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.top .top-cta::after{content:"Zalo";font-size:10px;font-weight:700}.nav{gap:8px;font-size:13.5px}.top-kenh{margin-left:-6px}}
+.top-kenh a,.top .top-cta{font-weight:700;letter-spacing:0;color:#fff;border-radius:999px;line-height:1.1;white-space:nowrap}.top-kenh a{font-size:12px;padding:7px 10px}
+.tk-wa{background:#128a45}.tk-tg{background:#1c86c7}
+@media (min-width:1001px){
+  .top .wrap{height:auto;min-height:78px;flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:9px;justify-content:flex-start}
+  .top .nav{order:9;flex:0 0 100%;justify-content:center;gap:8px;font-size:14px;padding-top:2px}
+  .top .nav a{border:1px solid var(--line);border-radius:9px;padding:6px 15px;background:#fff;line-height:1.25}
+  .top .nav a:hover,.top .nav a[aria-current]{border-color:var(--seal);color:var(--seal)}
+  .top .lang{margin-left:auto}
+  .top-kenh{display:flex}
+  .top .top-cta{display:inline-block;font-size:0;flex:none;padding:7px 11px}.top .top-cta::after{content:"Zalo";font-size:12px;font-weight:700}
+  section[id],.art-body h2[id],.yc,.bm-nhom{scroll-margin-top:132px}
+}
+.art-body .bm-nut .btn-seal,.art-body .art-cta .btn-seal{color:#fff}
+.gt-kenh{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.gt-kenh .btn{padding:8px 16px;font-size:14px}
 .bar{gap:6px}.bar .btn{padding:12px 4px;font-size:13px;min-width:0;white-space:nowrap}
 @media (max-width:380px){.bar .btn{font-size:12px;padding:12px 2px}}
 .bien-doc .bd-kenh{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700}
 .bien-doc .bd-kenh a{color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 9px;width:auto;height:auto;display:inline-block}
 .bien-doc.co-kenh>a:first-child{padding-bottom:62px}
+/* tên công ty viết hoa: thu cỡ chữ cho vừa một dòng */
+.hero-full h1.ten-cty{font-size:clamp(13px,4.7cqi,34px);letter-spacing:0}.lang-en h1.ten-cty,.lang-zh h1.ten-cty{font-size:clamp(16px,6.3cqi,48px)}
+/* số thẳng hàng */
+html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 /* hero cân đối */
 .hero-chu .cta-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
 .hero-chu .cta-row .btn{justify-content:center;text-align:center;padding-left:8px;padding-right:8px;white-space:nowrap;min-width:0}
