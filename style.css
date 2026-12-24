@@ -808,4 +808,18 @@ section[id]{scroll-margin-top:68px}
 .bien-doc .bd-kenh{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700}
 .bien-doc .bd-kenh a{color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 9px;width:auto;height:auto;display:inline-block}
 .bien-doc.co-kenh>a:first-child{padding-bottom:62px}
+/* hero cân đối */
+.hero-chu .cta-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
+.hero-chu .cta-row .btn{justify-content:center;text-align:center;padding-left:8px;padding-right:8px;white-space:nowrap;min-width:0}
+.hero-chu .cta-row .btn-seal{grid-column:1/-1}
+@media (max-width:420px){.hero-chu .cta-row .btn:not(.btn-seal){font-size:13px}}
+@media (min-width:1180px){
+  .hero-cty .hero-inner{align-items:stretch}
+  .hero-cty .hero-chu{align-self:center}
+  .hero-cty .hero-bai{display:flex;flex-direction:column}
+  .hero-cty .hb-xoay{flex:1;min-height:0}
+  .hero-cty .hb-bai{display:flex;flex-direction:column}
+  .hero-cty .hb-bai img{flex:1 1 0;height:0;min-height:200px;aspect-ratio:auto;object-fit:cover}
+  .hero-cty .hb-bai u{margin-top:auto;align-self:flex-start}
+}
 /* /kenh */
