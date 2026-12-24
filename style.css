@@ -750,5 +750,43 @@ section[id]{scroll-margin-top:68px}
 .lang-en .bien-doc .bd-ray i,.lang-zh .bien-doc .bd-ray i{overflow-wrap:anywhere}
 /* 24/12/2026: nút ngôn ngữ có hình quả địa cầu và chữ để khách nhận ra */
 .lang::before{content:"";flex:none;width:16px;height:16px;margin:0 2px 0 7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6472' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18'/%3E%3C/svg%3E") left center/16px no-repeat}
-@media (min-width:1500px){.lang::before{content:"Ngôn ngữ · Language";width:auto;height:auto;padding-left:21px;margin-right:6px;font-weight:500;letter-spacing:0;color:var(--muted)}.lang-en .lang::before{content:"Language"}.lang-zh .lang::before{content:"语言 · Language"}}
+.lang{position:relative}.lang::after{content:"Ngôn ngữ · Language";position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:9px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:var(--muted);pointer-events:none}.lang-en .lang::after{content:"Language"}.lang-zh .lang::after{content:"语言 · Language"}
 @media (max-width:380px){.lang::before{margin-left:5px;width:14px;background-size:14px}}
+
+/* 24/12/2026: khối dành cho doanh nghiệp nước ngoài (EN/中文) */
+.dbv-sec{padding:72px 0 8px}
+.dbv-sv{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dbv-sv li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.dbv-sv h3{font-size:19px;margin:0 0 6px}
+.dbv-sv p{margin:0;color:var(--muted);font-size:15.5px}
+.dbv-cta{margin:0 0 44px}
+.dbv-uph{font-size:24px;margin:0 0 6px}
+.dbv-sec .lang-ghi{margin:0 0 18px}
+.dbv-toc{columns:2;column-gap:32px;padding-left:22px}
+.dbv-toc li{margin:0 0 6px;break-inside:avoid}
+.lang-zh .dbv-toc{list-style:none;padding-left:0}
+.dbv-link{font-size:15px;margin-top:-4px}
+.art-body h2[id]{scroll-margin-top:96px}
+@media (max-width:900px){.dbv-sv{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.dbv-sv{grid-template-columns:1fr}.dbv-toc{columns:1}}
+
+/* 24/12/2026: trang giải pháp doanh nghiệp + form yêu cầu */
+.gp-h{font-size:clamp(26px,3vw,34px);margin:56px 0 18px}
+.gp-vt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.gp-vt h3{font-size:23px;margin:6px 0 10px}
+.gp-vd{margin:0;padding-left:20px;color:var(--ink-2)}.gp-vd li{margin:0 0 6px}
+.gp-doc{background:var(--stone);border-radius:14px;padding:18px 22px}
+.gp-doc h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gp-doc ul{margin:0;padding-left:18px;font-size:15.5px}.gp-doc li{margin:0 0 7px}
+.yc{margin:56px 0 72px;border:1px solid var(--line);border-radius:16px;padding:26px 28px;background:#fff;scroll-margin-top:96px}
+.yc h3{font-size:24px;margin:0 0 6px}
+.yc-f{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:16px}
+.yc-f label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.yc-f input,.yc-f select,.yc-f textarea{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px;width:100%;box-sizing:border-box}
+.yc-w,.yc-b{grid-column:1/-1}.yc-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.yc-b button{cursor:pointer}.yc-ok{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.gp-vt{grid-template-columns:1fr}.yc-f{grid-template-columns:1fr}.yc{padding:20px 16px}}
+@media (max-width:1100px) and (min-width:1001px){.nav{gap:11px;font-size:13px}}
+/* 24/12/2026: menu thêm mục doanh nghiệp — thu gọn để không tràn khung */
+@media (min-width:1001px){.nav{gap:13px;font-size:14px}.top-cta{font-size:0;padding-left:16px;padding-right:16px}.top-cta::after{content:"Zalo";font-size:14px}}
+@media (min-width:1001px) and (max-width:1240px){.nav{gap:10px;font-size:13px}.top-cta{display:none}}

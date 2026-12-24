@@ -159,3 +159,11 @@ zh:{dong:'关闭',aria:'广安律师事务所',link:'https://zalo.me/0777801708'
   }
   requestAnimationFrame(buoc);
 })();
+
+/* 24/12/2026: form gửi yêu cầu (mở email hoặc chat của chính người dùng, không gửi qua máy chủ) */
+(function(){var f=document.querySelector('.yc-f');if(!f)return;
+function txt(){var o=[];f.querySelectorAll('label').forEach(function(l){var i=l.querySelector('input,select,textarea');var v=(i.value||'').trim();if(v)o.push(l.firstChild.textContent.trim()+': '+v)});return o.join('\n')}
+f.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var t=txt();
+if(b.getAttribute('data-go')==='mail'){location.href='mailto:n.quangan1708@gmail.com?subject='+encodeURIComponent(f.getAttribute('data-s'))+'&body='+encodeURIComponent(t)}
+else{var done=function(){f.querySelector('.yc-ok').textContent=f.getAttribute('data-ok');window.open(f.getAttribute('data-z'),'_blank','noopener')};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else{done()}}})})();
