@@ -1588,4 +1588,16 @@
     <loc>https://luatsunguyenquangan.site/bieu-mau-tk-bien-ban-thoa-thuan.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
+  <url>
+    <loc>https://luatsunguyenquangan.site/en-articles.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://luatsunguyenquangan.site/zh-articles.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

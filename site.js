@@ -168,3 +168,14 @@ f.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b
 if(b.getAttribute('data-go')==='mail'){location.href='mailto:n.quangan1708@gmail.com?subject='+encodeURIComponent(f.getAttribute('data-s'))+'&body='+encodeURIComponent(t)}
 else{var done=function(){f.querySelector('.yc-ok').textContent=f.getAttribute('data-ok');window.open(f.getAttribute('data-z'),'_blank','noopener')};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else{done()}}})})();
+
+
+
+// muc
+(function(){var top=document.getElementById('top');if(!top)return;
+function dau(){var q=new URLSearchParams(location.search),c=q.get('chu-de')||q.get('topic')||'';top.querySelectorAll('.nav a.m').forEach(function(a){var m=a.getAttribute('data-m');var on=m?(m===c&&/blog\.html|articles\.html/.test(location.pathname)):(a.getAttribute('href')===location.pathname.split('/').pop());if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+dau();document.addEventListener('muc-doi',dau);
+top.querySelectorAll('.nav a.m[data-m]').forEach(function(a){a.addEventListener('click',function(e){var p=location.pathname.split('/').pop()||'index.html';if(a.getAttribute('href').split('?')[0]===p){/* cùng trang: tải lại theo mục */}})});
+var gon=false;function cuon(){var y=window.pageYOffset;if(!gon&&y>320){gon=true;top.classList.add('cuon')}else if(gon&&y<40){gon=false;top.classList.remove('cuon')}}
+window.addEventListener('scroll',cuon,{passive:true});cuon()})();
+// /muc
