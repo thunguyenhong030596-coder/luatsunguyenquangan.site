@@ -102,7 +102,7 @@ zh:{dong:'关闭',aria:'Quang An & Associates',link:'https://zalo.me/0777801708'
   if(!mua)return;
   var giam=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var st=document.createElement('style');
-  st.textContent='.mua-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}.noel-non{position:absolute;pointer-events:none;z-index:3;transform:rotate(26deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.28))}.noel-non img,.noel-cay img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}.noel-cay{position:fixed;bottom:70px;pointer-events:none;z-index:60;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}'
+  st.textContent='.mua-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}.noel-non{position:absolute;pointer-events:none;z-index:3;transform:rotate(26deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.28))}.noel-non img,.noel-cay img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}.noel-cay{position:fixed;bottom:70px;pointer-events:none;z-index:60;opacity:0;transition:opacity .25s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}'
     +'.mua-mai{position:fixed;top:0;width:min(22vw,230px);pointer-events:none;z-index:64;opacity:.95}.mua-mai.phai{transform:scaleX(-1)}'
     +'@media (max-width:700px){.mua-mai{width:34vw;opacity:.8}}'
     +'.mua-nhac{position:fixed;z-index:75;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:#fff;color:#7A161C;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center}'
@@ -145,8 +145,17 @@ zh:{dong:'关闭',aria:'Quang An & Associates',link:'https://zalo.me/0777801708'
     var datNoel=function(){
       nons.forEach(function(x){var im=x[0],e=x[1],w=im.offsetWidth;if(!w){e.style.display='none';return}e.style.display='';var nho=w<110;e.style.width=(w*(nho?.5:.4))+'px';e.style.left=(im.offsetLeft+w*(nho?.6:.72))+'px';e.style.top=(im.offsetTop-w*(nho?.1:.2))+'px'});
       var l=le(),b=document.querySelector('.top .brand'),r=b?b.getBoundingClientRect().left:0,gap=r-l[0],w=Math.min(gap-8,150);
-      cs2.forEach(function(e,i){if(w<46){e.style.display='none';return}e.style.display='';e.style.width=w+'px';e.style[i?'right':'left']=((i?l[1]:l[0])+(gap-w)/2)+'px'});
+      cs2.forEach(function(e,i){if(w<46){e.style.display='none';e._w=0;return}e.style.display='';e._w=w;e.style.width=w+'px';e.style[i?'right':'left']=((i?l[1]:l[0])+(gap-w)/2)+'px'});
+      timCho();
     };
+    // chỉ đặt cây ở chỗ còn trống: thử vài độ cao, chỗ nào bên dưới không có chữ/ảnh/thẻ thì đặt, không có chỗ thì ẩn
+    var trong=function(x,y){var el=document.elementFromPoint(x,y);if(!el)return false;var t=el.tagName;if(t==='HTML'||t==='BODY'||t==='MAIN')return true;if(t!=='SECTION'&&t!=='DIV'&&t!=='FOOTER')return false;if(el.closest('.top,.bien-doc,a,button,article,figure,form,table,ul,ol'))return false;for(var k=0;k<el.childNodes.length;k++){var c=el.childNodes[k];if(c.nodeType===3&&c.nodeValue.trim())return false}var cs=getComputedStyle(el);if(cs.borderTopWidth!=='0px'&&cs.borderLeftWidth!=='0px')return false;return el.getBoundingClientRect().width>=innerWidth*.55};
+    var timCho=function(){var vh=innerHeight,top=document.getElementById('top'),hd=top?top.getBoundingClientRect().bottom:0;
+      cs2.forEach(function(e){var w=e._w;if(!w){return}var h=w*1.73,r=e.getBoundingClientRect(),x0=r.left,ok=-1,cand=[70,70+h+30,70+2*(h+30)];
+        for(var q=0;q<cand.length&&ok<0;q++){var b=cand[q],y1=vh-b,y0=y1-h;if(y0<hd+8)break;var free=true;for(var a=0;a<3&&free;a++)for(var d=0;d<5&&free;d++){if(!trong(x0+w*(.12+.38*a),y0+h*(.04+.23*d)))free=false}if(free)ok=b}
+        if(ok<0){e.style.opacity='0'}else{e.style.bottom=ok+'px';e.style.opacity='1'}});
+    };
+    var doi=0;addEventListener('scroll',function(){if(doi)return;doi=requestAnimationFrame(function(){doi=0;timCho()})},{passive:true});
     datNoel();addEventListener('resize',datNoel);addEventListener('load',datNoel);setTimeout(datNoel,700);document.addEventListener('click',function(){setTimeout(datNoel,60)});
   }
   // /noel
