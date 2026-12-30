@@ -111,7 +111,7 @@ zh:{dong:'关闭',aria:'Quang An & Associates',link:'https://zalo.me/0777801708'
   document.head.appendChild(st);
   function le(){var cs=getComputedStyle(document.body);return [parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0]}
   // nhạc nền
-  var a=new Audio(mua==='tuyet'?'nhac-noel.mp3':'nhac-xuan.mp3');a.loop=true;a.volume=.22;a.preload='none';
+  var hny=(y===2026&&m===12)||(y===2027&&m===1&&d<=15);var a=new Audio(mua==='tuyet'?'nhac-noel.mp3':hny?'happy-new-year.mp3':'nhac-xuan.mp3');a.loop=true;a.volume=.22;a.preload='none';
   var tatSan=false;try{tatSan=localStorage.getItem('nhacMua')==='tat'}catch(e){}
   var nut=document.createElement('button');nut.type='button';nut.className='mua-nhac tat';nut.textContent='\u266A';
   var nhan={vi:['Bật nhạc','Tắt nhạc'],en:['Play music','Stop music'],zh:['播放音乐','关闭音乐']}[(document.documentElement.lang||'vi').toLowerCase().indexOf('zh')===0?'zh':(document.documentElement.lang||'vi').toLowerCase().indexOf('en')===0?'en':'vi'];
