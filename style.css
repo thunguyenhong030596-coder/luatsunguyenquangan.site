@@ -883,3 +883,5 @@ html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .gp-vt .gp-a{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border-radius:14px;margin:0 0 16px}
 @media (max-width:760px){.gp-anh{aspect-ratio:16/9}}
 /* /gpanh */
+/* ft-ten-sua */
+.foot-day .ft-ten{white-space:normal;text-wrap:balance;overflow-wrap:anywhere;line-height:1.35;font-size:clamp(14px,4.2vw,17px)}
